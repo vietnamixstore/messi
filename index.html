@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 @keyframes fill{to{background-size:100% 100%}}
 #loader small{letter-spacing:.4em;font-size:11px;color:var(--m)}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--b),var(--g));z-index:60}
-#glow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(#2aa4f033,transparent 65%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);left:-999px}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(#2aa4f033,transparent 65%);pointer-events:none;z-index:1;left:0;top:0;transform:translate3d(-999px,-999px,0);will-change:transform}
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s}
 header.sc{background:#04162ae6;backdrop-filter:blur(14px);box-shadow:0 1px 0 #ffffff14}
 .nav{max-width:1280px;margin:auto;height:72px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
@@ -27,18 +27,15 @@ header.sc{background:#04162ae6;backdrop-filter:blur(14px);box-shadow:0 1px 0 #ff
 .links a:hover,.links a.on{color:#fff}.links a:hover:after,.links a.on:after{width:100%}
 #mb{display:none;background:#ffffff1a;border:0;color:#fff;border-radius:10px;padding:9px 13px}
 .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--n)}
-.hbg{position:absolute;inset:-5%;background:linear-gradient(105deg,#04162a,#04162a99 50%,#04162a33),url(heromessi.jpg) center 25%/cover,radial-gradient(circle at 70% 40%,#168bd2,#04162a 70%);animation:kb 22s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.1) translate(-1.5%,1%)}}
+.hbg{position:absolute;inset:-5%;background:linear-gradient(105deg,#04162a,#04162a99 50%,#04162a33),url(heromessi.jpg) center 25%/cover,radial-gradient(circle at 70% 40%,#168bd2,#04162a 70%);will-change:transform;backface-visibility:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.big10{position:absolute;right:3%;bottom:-8%;font:900 clamp(300px,50vw,700px)/1 'Playfair Display';color:transparent;-webkit-text-stroke:2px #ffffff22;z-index:1;animation:fl 7s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-24px)}}
+.big10{position:absolute;right:3%;bottom:-8%;font:900 clamp(300px,50vw,700px)/1 'Playfair Display';color:#ffffff0c;z-index:1}
 .hc{position:relative;z-index:2;max-width:1280px;margin:auto;width:100%;padding:130px 24px 150px}
 .eb{font-size:11px;letter-spacing:.3em;font-weight:800;color:#9bdcff;display:flex;align-items:center;gap:12px}.eb:before{content:'';width:40px;height:1px;background:var(--g)}
 h1{font:800 clamp(56px,10vw,138px)/.92 'Playfair Display';letter-spacing:-.05em;margin:24px 0 18px}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top}h1 .w span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{transform:none}}
-h1 em{display:block;font-style:italic;background:linear-gradient(90deg,#9bdcff,var(--g),#9bdcff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
-@keyframes sh{to{background-position:200%}}
+h1 em{display:block;font-style:italic;background:linear-gradient(90deg,#9bdcff,var(--g),#9bdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .type{font-size:clamp(15px,2vw,21px);color:#cfe9fb;min-height:34px;font-weight:300}.type:after{content:'|';color:var(--g);animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .btn{padding:16px 26px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.1em;border:0;transition:.3s;display:inline-flex;gap:10px;color:#fff}
@@ -48,7 +45,7 @@ h1 em{display:block;font-style:italic;background:linear-gradient(90deg,#9bdcff,v
 .mq{background:linear-gradient(90deg,var(--d),var(--b),var(--d));padding:15px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:-20px -10px 0;position:relative;z-index:3;box-shadow:0 10px 40px #0006}
 .mq div{display:inline-block;animation:mq 30s linear infinite;font-weight:900;letter-spacing:.25em;font-size:13px}.mq span{margin:0 26px;color:var(--g)}@keyframes mq{to{transform:translateX(-50%)}}
 .stats{max-width:1150px;margin:70px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:2}
-.st{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:20px;padding:30px 16px;text-align:center;backdrop-filter:blur(8px)}
+.st{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:20px;padding:30px 16px;text-align:center;}
 .st strong{font:800 clamp(34px,5vw,56px) 'Playfair Display';display:block;color:#fff}.st span{font-size:10px;letter-spacing:.16em;color:var(--m);font-weight:800}
 section{max-width:1280px;margin:auto;padding:120px 24px 0;position:relative;z-index:2}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
@@ -72,7 +69,7 @@ h2{font:800 clamp(34px,5.5vw,66px)/1.05 'Playfair Display';letter-spacing:-.04em
 .pr{height:4px;background:#ffffff1a;border-radius:4px;margin-top:22px;overflow:hidden}.pr i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--g));transition:.6s}
 .cg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cc{border-radius:24px;overflow:hidden;background:#0a2a47;border:1px solid #ffffff1c;transition:transform .2s;transform-style:preserve-3d}
-.ci{height:240px;background:center/cover #123e63;position:relative;overflow:hidden}.ci:before{content:'';position:absolute;inset:0;background:inherit;transition:.8s}.cc:hover .ci:before{transform:scale(1.12)}
+.ci{background:#123e63;position:relative;overflow:hidden;min-height:120px}.ci img{width:100%;height:auto;display:block;transition:transform .8s}.cc:hover .ci img{transform:scale(1.08)}
 .ci:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0a2a47)}
 .ci span{position:absolute;z-index:1;left:20px;bottom:14px;font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--g)}
 .cb{padding:6px 24px 26px}.cb h3{font:700 26px 'Playfair Display';margin:0 0 10px}.cb p{font-size:12px;color:var(--m);line-height:1.9;margin:0 0 14px}
@@ -86,13 +83,12 @@ h2{font:800 clamp(34px,5.5vw,66px)/1.05 'Playfair Display';letter-spacing:-.04em
 .tr{background:#ffffff1a;border:1px solid #ffffff38;border-radius:18px;padding:22px;transition:.35s;cursor:default}.tr:hover{transform:translateY(-10px) scale(1.03);background:#ffffff2e;box-shadow:0 20px 40px #0005}
 .tr strong{font:800 44px 'Playfair Display';display:block}.tr span{font-size:10px;font-weight:800;letter-spacing:.1em}.tr small{display:block;color:#cfe9fb;font-size:10px;margin-top:8px;line-height:1.6}
 .mo{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
-.mm{min-height:480px;border-radius:26px;background:linear-gradient(0deg,#04162aee,transparent 65%),url(messi4.jpg) center/cover #0f4a78;display:flex;align-items:end;padding:34px;cursor:pointer;transition:.4s}.mm:hover{transform:scale(1.015)}
+.mm{position:relative;overflow:hidden;border-radius:26px;min-height:300px;background:#0f4a78;cursor:pointer;transition:.4s}.mm:hover{transform:scale(1.015)}.mm img{width:100%;height:auto;display:block}.mm:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#04162aee,transparent 65%)}.mt{position:absolute;left:34px;right:34px;bottom:30px;z-index:1}
 .mm h3{font:700 38px 'Playfair Display';margin:8px 0}.mm small,.ms span{font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--g)}.mm p{font-size:12px;line-height:1.9;color:#d6ecfb;margin:0;max-width:480px}
 .msd{display:grid;gap:20px}.ms{cursor:pointer;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}.ms:hover{border-color:var(--b);transform:translateX(8px)}.ms h3{font:700 25px 'Playfair Display';margin:14px 0 8px}.ms p{font-size:12px;color:var(--m);line-height:1.8;margin:0}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
-.gi{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0f4a78,#07558d);cursor:zoom-in}.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:.7s}.gi:hover img{transform:scale(1.12) rotate(1deg)}
+.gal{column-count:3;column-gap:12px}
+.gi{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0f4a78,#07558d);cursor:zoom-in;break-inside:avoid;margin-bottom:12px;min-height:90px}.gi img{width:100%;height:auto;display:block;transition:.7s}.gi:hover img{transform:scale(1.12) rotate(1deg)}
 .gi:after{content:attr(data-c);position:absolute;inset:auto 0 0;padding:34px 16px 14px;font-size:11px;font-weight:800;background:linear-gradient(transparent,#04162acc);transform:translateY(100%);transition:.4s}.gi:hover:after{transform:none}
-.gi.t{grid-row:span 2}.gi.w{grid-column:span 2}
 #lb{position:fixed;inset:0;z-index:90;background:#020b16f2;display:none;place-items:center;backdrop-filter:blur(10px)}#lb.on{display:grid}
 #lb img{max-width:88vw;max-height:84vh;border-radius:14px;animation:zi .4s}@keyframes zi{from{transform:scale(.9);opacity:0}}
 #lb button{position:absolute;background:#ffffff1f;border:0;color:#fff;width:50px;height:50px;border-radius:50%;font-size:22px}#lb button:hover{background:var(--b)}
@@ -108,8 +104,8 @@ h2{font:800 clamp(34px,5.5vw,66px)/1.05 'Playfair Display';letter-spacing:-.04em
 .ft p{max-width:520px;margin:14px auto;color:var(--m);font-size:12px;line-height:1.9}.lv{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
 .cp{max-width:1200px;margin:40px auto 0;padding-top:20px;border-top:1px solid #ffffff1c;font-size:10px;color:#5f819a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #up{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:0;border-radius:50%;background:var(--b);color:#fff;font-size:20px;z-index:40;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 24px #2aa4f080}#up.s{opacity:1;pointer-events:auto}
-@media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:#04162af5;padding:20px 26px;flex-direction:column}.links.o{display:flex}#mb{display:block}.ig,.mo,.tlp,.gm{grid-template-columns:1fr}.cg,.rc{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.sh{display:block}.sh p{margin-top:14px}.bar{grid-template-columns:90px 1fr 60px}}
-@media(max-width:560px){.cg,.rc{grid-template-columns:1fr}.card{padding:24px}.tw{padding:24px 16px}.tr strong{font-size:34px}.hc{padding:110px 18px 130px}section{padding:80px 16px 0}.gal{grid-auto-rows:140px}}
+@media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:#04162af5;padding:20px 26px;flex-direction:column}.links.o{display:flex}#mb{display:block}.ig,.mo,.tlp,.gm{grid-template-columns:1fr}.cg,.rc{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}.gal{column-count:2}.stats{grid-template-columns:1fr 1fr}.sh{display:block}.sh p{margin-top:14px}.bar{grid-template-columns:90px 1fr 60px}}
+@media(max-width:560px){.cg,.rc{grid-template-columns:1fr}.card{padding:24px}.tw{padding:24px 16px}.tr strong{font-size:34px}.hc{padding:110px 18px 130px}section{padding:80px 16px 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head><body>
 <div id="loader"><div><b>10</b><br><small>MESSI MUSEUM</small></div></div>
@@ -134,9 +130,9 @@ h2{font:800 clamp(34px,5.5vw,66px)/1.05 'Playfair Display';letter-spacing:-.04em
 <div class="tl-tabs" id="tt"></div><div class="card tlp" id="tp"><div class="yr" id="ty2"></div><div><h3 id="th"></h3><p id="tx"></p><div class="pr"><i id="tpr"></i></div></div></div></section>
 
 <section id="career" class="rv"><div class="sh"><div><div class="k">03 / CLUB & COUNTRY</div><h2>Những màu áo<br>làm nên huyền thoại.</h2></div><p>Mỗi đội bóng là một chương khác nhau. Di chuột để thấy hiệu ứng 3D.</p></div><div class="cg">
-<article class="cc" data-t><div class="ci" style="background-image:url(messi1.jpg)"><span>2004 — 2021</span></div><div class="cb"><h3>FC Barcelona</h3><p>Ngôi nhà chứng kiến Messi từ thần đồng thành biểu tượng. 778 lần ra sân, 672 bàn thắng và vô số đêm kỳ diệu tại Camp Nou.</p><div class="chips"><span class="chip">4 Champions League</span><span class="chip">10 La Liga</span><span class="chip">7 Copa del Rey</span></div></div></article>
-<article class="cc" data-t><div class="ci" style="background-image:url(messi2.jpg)"><span>2021 — 2023</span></div><div class="cb"><h3>Paris Saint-Germain</h3><p>Hai mùa giải tại Paris, nơi Messi tiếp tục thể hiện đẳng cấp bên những ngôi sao hàng đầu thế giới.</p><div class="chips"><span class="chip">2 Ligue 1</span><span class="chip">Ballon d'Or 2021</span></div></div></article>
-<article class="cc" data-t><div class="ci" style="background-image:url(messi3.jpg)"><span>2023 — PRESENT</span></div><div class="cb"><h3>Inter Miami</h3><p>Hành trình mới tại MLS. Messi góp phần đưa Inter Miami đến những danh hiệu đầu tiên và tạo sức hút toàn cầu cho CLB.</p><div class="chips"><span class="chip">Leagues Cup 2023</span><span class="chip">Shield 2024</span><span class="chip">MLS Cup 2025</span></div></div></article></div></section>
+<article class="cc" data-t><div class="ci"><img src="messi1.jpg" alt="Messi 1" onerror="this.style.display='none'"><span>2004 — 2021</span></div><div class="cb"><h3>FC Barcelona</h3><p>Ngôi nhà chứng kiến Messi từ thần đồng thành biểu tượng. 778 lần ra sân, 672 bàn thắng và vô số đêm kỳ diệu tại Camp Nou.</p><div class="chips"><span class="chip">4 Champions League</span><span class="chip">10 La Liga</span><span class="chip">7 Copa del Rey</span></div></div></article>
+<article class="cc" data-t><div class="ci"><img src="messi2.jpg" alt="Messi 2" onerror="this.style.display='none'"><span>2021 — 2023</span></div><div class="cb"><h3>Paris Saint-Germain</h3><p>Hai mùa giải tại Paris, nơi Messi tiếp tục thể hiện đẳng cấp bên những ngôi sao hàng đầu thế giới.</p><div class="chips"><span class="chip">2 Ligue 1</span><span class="chip">Ballon d'Or 2021</span></div></div></article>
+<article class="cc" data-t><div class="ci"><img src="messi3.jpg" alt="Messi 3" onerror="this.style.display='none'"><span>2023 — PRESENT</span></div><div class="cb"><h3>Inter Miami</h3><p>Hành trình mới tại MLS. Messi góp phần đưa Inter Miami đến những danh hiệu đầu tiên và tạo sức hút toàn cầu cho CLB.</p><div class="chips"><span class="chip">Leagues Cup 2023</span><span class="chip">Shield 2024</span><span class="chip">MLS Cup 2025</span></div></div></article></div></section>
 
 <section id="data" class="rv"><div class="sh"><div><div class="k">04 / BY THE NUMBERS</div><h2>Những con số<br>biết nói.</h2></div><p>Chọn một chỉ số để xem biểu đồ so sánh động. Số liệu mang tính tham khảo, làm tròn gần đúng.</p></div>
 <div class="card"><div class="cht" id="ct"></div><div class="bars" id="bs"></div></div></section>
@@ -145,11 +141,11 @@ h2{font:800 clamp(34px,5.5vw,66px)/1.05 'Playfair Display';letter-spacing:-.04em
 <div class="tr"><strong data-n="8">0</strong><span>BALLON D'OR</span><small>2009 · 10 · 11 · 12 · 15 · 19 · 21 · 23</small></div><div class="tr"><strong data-n="1">0</strong><span>FIFA WORLD CUP</span><small>Argentina · Qatar 2022 · Quả bóng Vàng giải đấu</small></div><div class="tr"><strong data-n="4">0</strong><span>CHAMPIONS LEAGUE</span><small>Barcelona · 2006, 2009, 2011, 2015</small></div><div class="tr"><strong data-n="10">0</strong><span>LA LIGA</span><small>Barcelona · 10 lần vô địch</small></div><div class="tr"><strong data-n="2">0</strong><span>COPA AMÉRICA</span><small>Argentina · 2021, 2024</small></div><div class="tr"><strong data-n="1">0</strong><span>OLYMPIC GOLD</span><small>Bắc Kinh · 2008</small></div><div class="tr"><strong data-n="1">0</strong><span>FINALISSIMA</span><small>Argentina · 2022</small></div><div class="tr"><strong data-n="47" data-s="+">0</strong><span>TEAM HONOURS</span><small>Tổng danh hiệu tập thể*</small></div></div></div><p style="font-size:10px;color:var(--m);margin:14px 3px">*Tổng số danh hiệu có thể khác nhau tùy cách thống kê và thời điểm cập nhật.</p></section>
 
 <section id="moments" class="rv"><div class="sh"><div><div class="k">06 / MOMENTS THAT MATTER</div><h2>Những khoảnh khắc<br>không thể lãng quên.</h2></div><p>Có những bàn thắng vượt xa khuôn khổ một trận đấu — chúng trở thành ký ức của cả một thế hệ. Bấm để đọc chi tiết.</p></div><div class="mo">
-<div class="mm" data-m="0"><div><small>18 DECEMBER 2022 · LUSAIL</small><h3>La tercera estrella.</h3><p>Argentina và Messi chạm đến giấc mơ World Cup sau trận chung kết nghẹt thở với Pháp. ▸ Bấm để xem diễn biến</p></div></div>
+<div class="mm" data-m="0"><img src="messi4.jpg" alt="World Cup 2022" onerror="this.style.display='none'"><div class="mt"><small>18 DECEMBER 2022 · LUSAIL</small><h3>La tercera estrella.</h3><p>Argentina và Messi chạm đến giấc mơ World Cup sau trận chung kết nghẹt thở với Pháp. ▸ Bấm để xem diễn biến</p></div></div>
 <div class="msd"><div class="card ms" data-m="1"><span>BARCELONA · 2011</span><div><h3>Đỉnh cao tiki-taka.</h3><p>Chiến thắng 3-1 trước Man United tại Wembley. ▸ Bấm để đọc</p></div></div><div class="card ms" data-m="2"><span>ARGENTINA · 2021</span><div><h3>Niềm vui cùng Albiceleste.</h3><p>Cúp Copa América tại Maracanã sau 28 năm chờ đợi. ▸ Bấm để đọc</p></div></div></div></div></section>
 
 <section id="gallery" class="rv"><div class="sh"><div><div class="k">07 / THE PHOTO ARCHIVE</div><h2>Thư viện hình ảnh.</h2></div><p>Bấm vào ảnh để xem toàn màn hình. Dùng ← → để chuyển ảnh, Esc để đóng.</p></div><div class="gal" id="gl">
-<div class="gi t" data-c="World Cup 2022"><img loading="lazy" src="messi5.jpg" alt="Messi 5" onerror="this.style.display='none'"></div><div class="gi w" data-c="Barcelona"><img loading="lazy" src="messi6.jpg" alt="Messi 6" onerror="this.style.display='none'"></div><div class="gi" data-c="Paris"><img loading="lazy" src="messi7.jpg" alt="Messi 7" onerror="this.style.display='none'"></div><div class="gi" data-c="Inter Miami"><img loading="lazy" src="messi8.jpg" alt="Messi 8" onerror="this.style.display='none'"></div><div class="gi w" data-c="Argentina"><img loading="lazy" src="messi9.jpg" alt="Messi 9" onerror="this.style.display='none'"></div><div class="gi" data-c="Albiceleste"><img loading="lazy" src="messi10.jpg" alt="Messi 10" onerror="this.style.display='none'"></div></div></section>
+<div class="gi" data-c="World Cup 2022"><img loading="lazy" src="messi5.jpg" alt="Messi 5" onerror="this.style.display='none'"></div><div class="gi" data-c="Barcelona"><img loading="lazy" src="messi6.jpg" alt="Messi 6" onerror="this.style.display='none'"></div><div class="gi" data-c="Paris"><img loading="lazy" src="messi7.jpg" alt="Messi 7" onerror="this.style.display='none'"></div><div class="gi" data-c="Inter Miami"><img loading="lazy" src="messi8.jpg" alt="Messi 8" onerror="this.style.display='none'"></div><div class="gi" data-c="Argentina"><img loading="lazy" src="messi9.jpg" alt="Messi 9" onerror="this.style.display='none'"></div><div class="gi" data-c="Albiceleste"><img loading="lazy" src="messi10.jpg" alt="Messi 10" onerror="this.style.display='none'"></div></div></section>
 
 <section id="play" class="rv"><div class="sh"><div><div class="k">08 / FAN ZONE</div><h2>Thử thách<br>dành cho fan.</h2></div><p>Tâng bóng phá kỷ lục của chính bạn, rồi trả lời 5 câu đố để xem bạn hiểu Messi đến đâu.</p></div><div class="gm">
 <div class="card" style="text-align:center"><div class="k">TÂNG BÓNG · BẤM VÀO QUẢ BÓNG</div><span class="ball" id="bl">⚽</span><div class="sc2" id="sc">0</div><div style="color:var(--m);font-size:12px">Kỷ lục của bạn: <b id="hs" style="color:#fff">0</b> · Chạm 10 để mở khóa 🎉</div></div>
@@ -167,10 +163,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 setTimeout(()=>$('#loader').classList.add('hide'),1900);
 // nav, progress, parallax
 const hd=$('#hd'),up=$('#up');
-addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=y/h*100+'%';hd.classList.toggle('sc',y>40);up.classList.toggle('s',y>700);$('#pb').style.transform=`translateY(${y*.25}px)`;
- let cur='';$$('main section').forEach(s=>{if(s.offsetTop-200<y)cur=s.id});$$('.links a').forEach(a=>a.classList.toggle('on',a.hash=='#'+cur))});
+let tk=0,SO=[];const secs=$$('main section');function co2(){SO=secs.map(x=>[x.id,x.offsetTop])}addEventListener('load',co2);addEventListener('resize',co2);setTimeout(co2,1500);
+addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=y/h*100+'%';hd.classList.toggle('sc',y>40);up.classList.toggle('s',y>700);if(y<innerHeight*1.2)$('#pb').style.transform=`translate3d(0,${y*.2}px,0)`;
+ let cur='';SO.forEach(o=>{if(o[1]-200<y)cur=o[0]});$$('.links a').forEach(a=>a.classList.toggle('on',a.hash=='#'+cur))})},{passive:true});
 up.onclick=()=>scrollTo({top:0});$('#mb').onclick=()=>$('#ln').classList.toggle('o');$$('.links a').forEach(a=>a.onclick=()=>$('#ln').classList.remove('o'));
-addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+let gx=0,gy=0,gk=0;addEventListener('pointermove',e=>{gx=e.clientX-170;gy=e.clientY-170;if(!gk){gk=1;requestAnimationFrame(()=>{gk=0;$('#glow').style.transform=`translate3d(${gx}px,${gy}px,0)`})}},{passive:true});
 // marquee
 $('#mqi').innerHTML=('<span>✦</span>8× BALLON D\'OR<span>✦</span>WORLD CHAMPION 2022<span>✦</span>672 GOALS FOR BARÇA<span>✦</span>2× COPA AMÉRICA<span>✦</span>OLYMPIC GOLD 2008<span>✦</span>THE GOAT<span>✦</span>').repeat(4);
 // typewriter
@@ -178,8 +175,9 @@ const ph=['Cậu bé đến từ Rosario.','Đôi chân trái làm thay đổi b
 (function t(){const s=ph[pi];$('#ty').textContent=s.slice(0,ci);if(!del&&ci==s.length){del=1;return setTimeout(t,1800)}if(del&&ci==0){del=0;pi=(pi+1)%ph.length}ci+=del?-1:1;setTimeout(t,del?25:55)})();
 // particles
 const cv=$('#cv'),cx=cv.getContext('2d');let P=[];function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
-for(let i=0;i<70;i++)P.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.5,v:Math.random()*.6+.15,g:Math.random()>.7});
-(function a(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/60)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.g?'#e8b84acc':'#9bdcffaa';cx.shadowBlur=10;cx.shadowColor=cx.fillStyle;cx.fill()});requestAnimationFrame(a)})();
+for(let i=0;i<40;i++)P.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.5,v:Math.random()*.6+.15,g:Math.random()>.7});
+let hv=1;new IntersectionObserver(e=>hv=e[0].isIntersecting).observe(cv);
+(function a(){if(!hv||document.hidden)return setTimeout(a,200);cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/60)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.g?'#e8b84acc':'#9bdcffaa';cx.fill()});requestAnimationFrame(a)})();
 // reveal + counters
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;co.unobserve(el);const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();(function f(t){const k=Math.min((t-t0)/1800,1);el.textContent=Math.round(n*(1-Math.pow(1-k,4)))+s;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 $$('[data-n]').forEach(e=>co.observe(e));
